@@ -167,7 +167,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 5 Whys (Lecture 2), only for a problem -->
+        <!-- 5 Whys, only for a problem -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_whys"
             style="@style/Widget.Material3.CardView.Elevated"

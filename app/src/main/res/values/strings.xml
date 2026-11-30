@@ -13,7 +13,7 @@
     <string name="language_switch_description">Switch to Bulgarian</string>
 
 
-    <!-- Section names (STEAM course mandatory content), used on My system -->
+    <!-- Section names, used on Balance and in the report -->
     <string name="section_self_assessment">Self-assessment</string>
     <string name="section_habits">Habit analysis</string>
     <string name="section_priorities">Prioritization</string>
@@ -52,86 +52,50 @@
     <string name="self_q_focus_0">In the morning</string>
     <string name="self_q_focus_1">In the afternoon</string>
     <string name="self_q_focus_2">In the evening</string>
-    <string name="self_s_focus_0">I focus best in the morning.</string>
-    <string name="self_s_focus_1">I focus best in the afternoon.</string>
-    <string name="self_s_focus_2">I focus best in the evening.</string>
     <string name="self_q_rest">How do I rest best?</string>
     <string name="self_q_rest_0">By moving</string>
     <string name="self_q_rest_1">With friends</string>
     <string name="self_q_rest_2">On my own</string>
-    <string name="self_s_rest_0">I rest best by moving.</string>
-    <string name="self_s_rest_1">I rest best with friends.</string>
-    <string name="self_s_rest_2">I rest best on my own.</string>
     <string name="self_q_own_time">How much time for myself do I have in a week?</string>
     <string name="self_q_own_time_0">Enough</string>
     <string name="self_q_own_time_1">A little</string>
     <string name="self_q_own_time_2">Almost none</string>
-    <string name="self_s_own_time_0">I have enough time for myself.</string>
-    <string name="self_s_own_time_1">I have a little time for myself.</string>
-    <string name="self_s_own_time_2">I have almost no time for myself.</string>
     <string name="self_q_study">How do I study best?</string>
     <string name="self_q_study_0">On my own</string>
     <string name="self_q_study_1">With others</string>
     <string name="self_q_study_2">With music</string>
-    <string name="self_s_study_0">I study best on my own.</string>
-    <string name="self_s_study_1">I study best with others.</string>
-    <string name="self_s_study_2">I study best with music.</string>
     <string name="self_q_sleep">How many hours a night do I sleep during the week?</string>
     <string name="self_q_sleep_0">8 or more</string>
     <string name="self_q_sleep_1">6–7 hours</string>
     <string name="self_q_sleep_2">5 or less</string>
-    <string name="self_s_sleep_0">I sleep 8 hours or more a night.</string>
-    <string name="self_s_sleep_1">I sleep 6–7 hours a night.</string>
-    <string name="self_s_sleep_2">I sleep 5 hours or less a night.</string>
     <string name="self_q_motivation">What motivates me the most?</string>
     <string name="self_q_motivation_0">The result</string>
     <string name="self_q_motivation_1">The work itself</string>
     <string name="self_q_motivation_2">The deadline</string>
-    <string name="self_s_motivation_0">The result motivates me the most.</string>
-    <string name="self_s_motivation_1">The work itself motivates me the most.</string>
-    <string name="self_s_motivation_2">The deadline motivates me the most.</string>
     <string name="self_q_plan">When do I plan my day?</string>
     <string name="self_q_plan_0">The evening before</string>
     <string name="self_q_plan_1">On the same day</string>
     <string name="self_q_plan_2">I don\'t plan</string>
-    <string name="self_s_plan_0">I plan my day the evening before.</string>
-    <string name="self_s_plan_1">I plan my day on the same day.</string>
-    <string name="self_s_plan_2">I don\'t plan my day.</string>
     <string name="self_q_distraction">What distracts me the most?</string>
     <string name="self_q_distraction_0">My phone</string>
     <string name="self_q_distraction_1">Noise</string>
     <string name="self_q_distraction_2">Tiredness</string>
-    <string name="self_s_distraction_0">My phone distracts me the most.</string>
-    <string name="self_s_distraction_1">Noise distracts me the most.</string>
-    <string name="self_s_distraction_2">Tiredness distracts me the most.</string>
     <string name="self_q_start">When do I start working on a task?</string>
     <string name="self_q_start_0">Right away</string>
     <string name="self_q_start_1">A few days before the deadline</string>
     <string name="self_q_start_2">At the last moment</string>
-    <string name="self_s_start_0">I start a task right away.</string>
-    <string name="self_s_start_1">I start a task a few days before the deadline.</string>
-    <string name="self_s_start_2">I start a task at the last moment.</string>
     <string name="self_q_notes">Where do I write down my tasks?</string>
     <string name="self_q_notes_0">In a notebook</string>
     <string name="self_q_notes_1">On my phone</string>
     <string name="self_q_notes_2">I keep them in my head</string>
-    <string name="self_s_notes_0">I write my tasks down in a notebook.</string>
-    <string name="self_s_notes_1">I write my tasks down on my phone.</string>
-    <string name="self_s_notes_2">I keep my tasks in my head.</string>
     <string name="self_q_lots">What do I do when there is a lot of work?</string>
     <string name="self_q_lots_0">I order it by importance</string>
     <string name="self_q_lots_1">I start with the easiest</string>
     <string name="self_q_lots_2">I ask for help</string>
-    <string name="self_s_lots_0">When there is a lot of work, I order it by importance.</string>
-    <string name="self_s_lots_1">When there is a lot of work, I start with the easiest.</string>
-    <string name="self_s_lots_2">When there is a lot of work, I ask for help.</string>
     <string name="self_q_breaks">Do I take breaks between work and tasks?</string>
     <string name="self_q_breaks_0">Regularly</string>
     <string name="self_q_breaks_1">Sometimes</string>
     <string name="self_q_breaks_2">Rarely</string>
-    <string name="self_s_breaks_0">I take breaks regularly.</string>
-    <string name="self_s_breaks_1">I sometimes take breaks.</string>
-    <string name="self_s_breaks_2">I rarely take breaks.</string>
 
     <!-- Balance wheel -->
     <string name="wheel_title">My state</string>
@@ -176,7 +140,7 @@
     <string name="tag_stop_format" translatable="false">✕ %1$s</string>
     <string name="tag_pending_format" translatable="false">… %1$s</string>
 
-    <!-- Finding add / edit, with the 5 Whys (Lecture 2) -->
+    <!-- Finding add / edit, with the 5 Whys -->
     <string name="finding_edit_title">Observation</string>
     <string name="finding_delete">Delete observation</string>
     <string name="five_whys_title">5 Whys</string>

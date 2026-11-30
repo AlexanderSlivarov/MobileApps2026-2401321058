@@ -15,7 +15,7 @@
     <string name="language_switch_description">Превключи на английски</string>
 
 
-    <!-- Section names, word for word from the STEAM assignment -->
+    <!-- Section names -->
     <string name="section_self_assessment">Лична самооценка</string>
     <string name="section_habits">Анализ на навиците</string>
     <string name="section_priorities">Приоритизиране</string>
@@ -54,86 +54,50 @@
     <string name="self_q_focus_0">Сутрин</string>
     <string name="self_q_focus_1">Следобед</string>
     <string name="self_q_focus_2">Вечер</string>
-    <string name="self_s_focus_0">Съсредоточавам се най-лесно сутрин.</string>
-    <string name="self_s_focus_1">Съсредоточавам се най-лесно следобед.</string>
-    <string name="self_s_focus_2">Съсредоточавам се най-лесно вечер.</string>
     <string name="self_q_rest">Как почивам най-добре?</string>
     <string name="self_q_rest_0">С движение</string>
     <string name="self_q_rest_1">С приятели</string>
     <string name="self_q_rest_2">Насаме</string>
-    <string name="self_s_rest_0">Почивам най-добре с движение.</string>
-    <string name="self_s_rest_1">Почивам най-добре с приятели.</string>
-    <string name="self_s_rest_2">Почивам най-добре насаме.</string>
     <string name="self_q_own_time">Колко време за себе си имам през седмицата?</string>
     <string name="self_q_own_time_0">Достатъчно</string>
     <string name="self_q_own_time_1">Малко</string>
     <string name="self_q_own_time_2">Почти никакво</string>
-    <string name="self_s_own_time_0">Имам достатъчно време за себе си.</string>
-    <string name="self_s_own_time_1">Имам малко време за себе си.</string>
-    <string name="self_s_own_time_2">Почти нямам време за себе си.</string>
     <string name="self_q_study">Как уча най-добре?</string>
     <string name="self_q_study_0">Сам</string>
     <string name="self_q_study_1">С други</string>
     <string name="self_q_study_2">С музика</string>
-    <string name="self_s_study_0">Уча най-добре сам.</string>
-    <string name="self_s_study_1">Уча най-добре с други.</string>
-    <string name="self_s_study_2">Уча най-добре с музика.</string>
     <string name="self_q_sleep">Колко часа спя на нощ през седмицата?</string>
     <string name="self_q_sleep_0">8 и повече</string>
     <string name="self_q_sleep_1">6–7 часа</string>
     <string name="self_q_sleep_2">5 и по-малко</string>
-    <string name="self_s_sleep_0">Спя 8 и повече часа на нощ.</string>
-    <string name="self_s_sleep_1">Спя 6–7 часа на нощ.</string>
-    <string name="self_s_sleep_2">Спя 5 и по-малко часа на нощ.</string>
     <string name="self_q_motivation">Какво ме мотивира най-много?</string>
     <string name="self_q_motivation_0">Резултатът</string>
     <string name="self_q_motivation_1">Самата работа</string>
     <string name="self_q_motivation_2">Срокът</string>
-    <string name="self_s_motivation_0">Най-много ме мотивира резултатът.</string>
-    <string name="self_s_motivation_1">Най-много ме мотивира самата работа.</string>
-    <string name="self_s_motivation_2">Най-много ме мотивира срокът.</string>
     <string name="self_q_plan">Кога планирам деня си?</string>
     <string name="self_q_plan_0">Вечерта преди</string>
     <string name="self_q_plan_1">В същия ден</string>
     <string name="self_q_plan_2">Не планирам</string>
-    <string name="self_s_plan_0">Планирам деня си вечерта преди.</string>
-    <string name="self_s_plan_1">Планирам деня си в същия ден.</string>
-    <string name="self_s_plan_2">Не планирам деня си.</string>
     <string name="self_q_distraction">Какво ме разсейва най-много?</string>
     <string name="self_q_distraction_0">Телефонът</string>
     <string name="self_q_distraction_1">Шумът</string>
     <string name="self_q_distraction_2">Умората</string>
-    <string name="self_s_distraction_0">Най-много ме разсейва телефонът.</string>
-    <string name="self_s_distraction_1">Най-много ме разсейва шумът.</string>
-    <string name="self_s_distraction_2">Най-много ме разсейва умората.</string>
     <string name="self_q_start">Кога започвам работа по дадена задача?</string>
     <string name="self_q_start_0">Веднага</string>
     <string name="self_q_start_1">Няколко дни преди срока</string>
     <string name="self_q_start_2">В последния момент</string>
-    <string name="self_s_start_0">Започвам задача веднага.</string>
-    <string name="self_s_start_1">Започвам задача няколко дни преди срока.</string>
-    <string name="self_s_start_2">Започвам задача в последния момент.</string>
     <string name="self_q_notes">Къде си записвам задачите?</string>
     <string name="self_q_notes_0">В тетрадка</string>
     <string name="self_q_notes_1">В телефона</string>
     <string name="self_q_notes_2">Наум</string>
-    <string name="self_s_notes_0">Записвам задачите си в тетрадка.</string>
-    <string name="self_s_notes_1">Записвам задачите си в телефона.</string>
-    <string name="self_s_notes_2">Държа задачите си наум.</string>
     <string name="self_q_lots">Какво правя, когато работата е много?</string>
     <string name="self_q_lots_0">Подреждам я по важност</string>
     <string name="self_q_lots_1">Почвам с най-лесното</string>
     <string name="self_q_lots_2">Търся помощ</string>
-    <string name="self_s_lots_0">Когато работата е много, я подреждам по важност.</string>
-    <string name="self_s_lots_1">Когато работата е много, почвам с най-лесното.</string>
-    <string name="self_s_lots_2">Когато работата е много, търся помощ.</string>
     <string name="self_q_breaks">Почивам ли си между работата и задачите?</string>
     <string name="self_q_breaks_0">Редовно</string>
     <string name="self_q_breaks_1">Понякога</string>
     <string name="self_q_breaks_2">Рядко</string>
-    <string name="self_s_breaks_0">Почивам си редовно.</string>
-    <string name="self_s_breaks_1">Понякога си почивам.</string>
-    <string name="self_s_breaks_2">Рядко си почивам.</string>
 
     <!-- Balance wheel -->
     <string name="wheel_title">Моето състояние</string>
@@ -173,7 +137,7 @@
     <string name="area_health">Здраве</string>
     <string name="area_people">Хора</string>
 
-    <!-- Finding add / edit, with the 5 Whys (Lecture 2) -->
+    <!-- Finding add / edit, with the 5 Whys -->
     <string name="finding_edit_title">Наблюдение</string>
     <string name="finding_delete">Изтрий наблюдението</string>
     <string name="five_whys_title">„Пет пъти защо?“</string>

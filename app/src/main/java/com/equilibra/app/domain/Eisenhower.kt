@@ -3,7 +3,7 @@ package com.equilibra.app.domain
 import com.equilibra.app.data.local.entity.TaskEntity
 
 /**
- * The four groups of the Eisenhower matrix (Lectures 2-4), numbered I-IV as in the lectures:
+ * The four groups of the Eisenhower matrix, numbered I-IV:
  * I important + urgent, II important, III urgent, IV neither.
  */
 enum class EisenhowerGroup { I, II, III, IV }
@@ -29,8 +29,4 @@ object Eisenhower {
      * keep my own order (sortedBy is stable). So "Do now" is always above "Plan it", and so on.
      */
     fun inGroupOrder(tasks: List<TaskEntity>): List<TaskEntity> = tasks.sortedBy { groupOf(it).ordinal }
-
-    /** How many of my priorities are in each group. Every group is present, 0 if empty. */
-    fun countByGroup(tasks: List<TaskEntity>): Map<EisenhowerGroup, Int> =
-        EisenhowerGroup.entries.associateWith { group -> tasks.count { groupOf(it) == group } }
 }

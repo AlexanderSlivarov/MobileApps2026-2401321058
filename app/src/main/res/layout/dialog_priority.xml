@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:text="@string/priority_urgent" />
 
-        <!-- Anti-Kanban -->
+        <!-- Postponed: not now, on purpose -->
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/check_not_started"
             android:layout_width="match_parent"

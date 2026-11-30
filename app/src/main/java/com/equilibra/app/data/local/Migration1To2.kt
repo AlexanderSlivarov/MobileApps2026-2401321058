@@ -7,7 +7,7 @@ import androidx.room.migration.AutoMigrationSpec
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
- * Version 1 -> 2: the app was reduced to exactly what the course requirements ask for.
+ * Version 1 -> 2: the app was reduced to its five sections; unused tables and columns were removed.
  * Room writes the SQL for this migration itself (an AutoMigration) by comparing the two
  * exported schemas in app/schemas. The annotations tell it what was removed or renamed on
  * purpose, so it doesn't have to guess. All other data (wheel, decisions, tasks...) is kept.

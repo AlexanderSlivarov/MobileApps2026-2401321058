@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 
 /**
  * Something I found in my daily life during the habit analysis: a problem, a habit or a need.
- * A problem can have up to five "Why?" answers (Lecture 2, "5 Whys"), from the symptom down
+ * A problem can have up to five "Why?" answers (the "5 Whys"), from the symptom down
  * to a deeper cause. Unused answers are empty. defaultValue lets the migration add the
  * columns to findings that already exist. A habit can say whether I keep, change or stop it;
  * a need can say which part of life it is for.

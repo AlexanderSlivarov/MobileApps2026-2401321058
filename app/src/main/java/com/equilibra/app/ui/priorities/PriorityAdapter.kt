@@ -18,7 +18,7 @@ import com.equilibra.app.domain.Eisenhower
 import com.equilibra.app.domain.EisenhowerGroup
 import com.google.android.material.color.MaterialColors
 
-/** The UI text for each Eisenhower group: its number and the action from the lectures. */
+/** The UI text for each Eisenhower group: what to do with it. */
 @get:StringRes
 val EisenhowerGroup.labelRes: Int
     get() =
