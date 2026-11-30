@@ -19,7 +19,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Starts the UI tests with Hilt's test application, so a test can replace modules.
+        testInstrumentationRunner = "com.equilibra.app.HiltTestRunner"
     }
 
     buildTypes {
@@ -101,4 +102,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    // Hilt in the UI tests: a test can replace the database and the sign-in with test versions.
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.hilt.compiler)
 }
