@@ -55,7 +55,11 @@ object Statistics {
             .flatMap { decision ->
                 (0 until DecisionDays.DAYS)
                     .filter { DecisionDays.isDone(decision.daysDone, it) }
-                    .map { decision.startDate.plusDays(it.toLong()).dayOfWeek.value - 1 }
+                    .map {
+                        decision.startDate
+                            .plusDays(it.toLong())
+                            .dayOfWeek.value - 1
+                    }
             }.groupingBy { it }
             .eachCount()
             .maxByOrNull { it.value }

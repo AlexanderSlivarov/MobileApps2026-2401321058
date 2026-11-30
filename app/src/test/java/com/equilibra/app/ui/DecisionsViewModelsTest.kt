@@ -38,7 +38,12 @@ class DecisionsViewModelsTest {
 
             viewModel.toggleDay(viewModel.decisions.value.first(), 2)
 
-            assertEquals("1110000", dao.rows.value.first().daysDone)
+            assertEquals(
+                "1110000",
+                dao.rows.value
+                    .first()
+                    .daysDone,
+            )
         }
 
     @Test

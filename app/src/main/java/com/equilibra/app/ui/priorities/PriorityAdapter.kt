@@ -11,11 +11,11 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.equilibra.app.R
-import com.equilibra.app.ui.common.toDisplayString
 import com.equilibra.app.data.local.entity.TaskEntity
 import com.equilibra.app.databinding.ItemPriorityBinding
 import com.equilibra.app.domain.Eisenhower
 import com.equilibra.app.domain.EisenhowerGroup
+import com.equilibra.app.ui.common.toDisplayString
 import com.google.android.material.color.MaterialColors
 
 /** The UI text for each Eisenhower group: what to do with it. */

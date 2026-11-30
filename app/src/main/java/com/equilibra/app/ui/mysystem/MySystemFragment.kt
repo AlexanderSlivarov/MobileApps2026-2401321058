@@ -1,11 +1,17 @@
 package com.equilibra.app.ui.mysystem
 
+import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.annotation.PluralsRes
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -14,37 +20,31 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.equilibra.app.R
-import com.equilibra.app.data.local.entity.DecisionResult
-import com.equilibra.app.data.local.entity.FindingType
-import com.equilibra.app.databinding.FragmentMySystemBinding
-import com.equilibra.app.databinding.ItemBalancePriorityBinding
-import com.equilibra.app.databinding.ViewStatTileBinding
-import com.equilibra.app.domain.Eisenhower
-import com.equilibra.app.domain.SelfAssessment
-import com.equilibra.app.ui.priorities.colorRes
-import com.equilibra.app.ui.priorities.labelRes
-import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
-import com.equilibra.app.ui.priorities.showWeek
-import java.time.LocalDate
-import android.net.Uri
-import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
-import android.content.res.ColorStateList
-import android.widget.LinearLayout
 import com.equilibra.app.data.local.entity.DayItemEntity
 import com.equilibra.app.data.local.entity.DecisionEntity
-import androidx.appcompat.app.AlertDialog
+import com.equilibra.app.data.local.entity.DecisionResult
+import com.equilibra.app.data.local.entity.FindingType
 import com.equilibra.app.databinding.DialogDayLineBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.equilibra.app.databinding.FragmentMySystemBinding
 import com.equilibra.app.databinding.ItemBalanceDecisionBinding
+import com.equilibra.app.databinding.ItemBalancePriorityBinding
 import com.equilibra.app.databinding.ItemKeptDotBinding
+import com.equilibra.app.databinding.ItemStatTileBinding
 import com.equilibra.app.databinding.ViewAnswerTileBinding
 import com.equilibra.app.databinding.ViewSelfNoteBinding
+import com.equilibra.app.databinding.ViewStatTileBinding
 import com.equilibra.app.domain.DecisionDays
+import com.equilibra.app.domain.Eisenhower
+import com.equilibra.app.domain.SelfAssessment
 import com.equilibra.app.ui.common.SELF_QUESTIONS
+import com.equilibra.app.ui.priorities.colorRes
+import com.equilibra.app.ui.priorities.labelRes
+import com.equilibra.app.ui.priorities.showWeek
 import com.google.android.material.color.MaterialColors
-import com.equilibra.app.databinding.ItemStatTileBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 /** Section 5: "What does my final balance system look like?" */
 @AndroidEntryPoint
@@ -53,7 +53,6 @@ class MySystemFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: MySystemViewModel by viewModels()
-
 
     /** Opens Android's "save" screen for a PDF file; the chosen place comes back to savePdf. */
     private val saveLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { savePdf(it) }
@@ -156,7 +155,6 @@ class MySystemFragment : Fragment() {
 
         // Statistics: numbers and facts worked out from my data.
         showStatistics(state)
-
     }
 
     /**
@@ -235,7 +233,14 @@ class MySystemFragment : Fragment() {
                 tile.imageIcon.setImageResource(item.icon)
                 tile.textValue.text = item.value
                 tile.textLabel.text = item.label
-                if (index == 1) (tile.root.layoutParams as LinearLayout.LayoutParams).marginStart = resources.getDimensionPixelSize(R.dimen.stat_gap)
+                if (index ==
+                    1
+                ) {
+                    (tile.root.layoutParams as LinearLayout.LayoutParams).marginStart =
+                        resources.getDimensionPixelSize(
+                            R.dimen.stat_gap,
+                        )
+                }
             }
         }
     }

@@ -46,11 +46,13 @@ class PrioritiesViewModel
     ) : ViewModel() {
         /** Rebuilt automatically whenever the priorities change in the database. */
         val uiState: StateFlow<PrioritiesUiState> =
-            taskRepository.observeTasks().map { tasks ->
-                // partition splits one list in two: (postponed, the rest), both still in my order.
-                val (notStarted, active) = tasks.partition { it.isNotStarted }
-                PrioritiesUiState(tasks = Eisenhower.inGroupOrder(active), notStarted = notStarted)
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PrioritiesUiState())
+            taskRepository
+                .observeTasks()
+                .map { tasks ->
+                    // partition splits one list in two: (postponed, the rest), both still in my order.
+                    val (notStarted, active) = tasks.partition { it.isNotStarted }
+                    PrioritiesUiState(tasks = Eisenhower.inGroupOrder(active), notStarted = notStarted)
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PrioritiesUiState())
 
         /** Adds a new priority when [existing] is null, otherwise saves the changes to it. */
         fun save(

@@ -12,10 +12,10 @@ import com.equilibra.app.domain.SelfAssessment
 import com.equilibra.app.domain.Statistics
 import com.equilibra.app.ui.common.SELF_QUESTIONS
 import com.equilibra.app.ui.common.labelRes
+import com.equilibra.app.ui.habits.iconRes
 import com.equilibra.app.ui.habits.labelRes
 import java.time.DayOfWeek
 import java.time.format.TextStyle
-import com.equilibra.app.ui.habits.iconRes
 
 /** One fact of the Statistics: the icon of the tab it comes from, what it is, and its value. */
 data class StatItem(
@@ -52,7 +52,10 @@ fun Context.statisticsItems(
     }
 
     // Observations
-    Statistics.tracedProblems(findings)?.let { (traced, all) -> items += StatItem(R.drawable.ic_schedule, getString(R.string.s_traced), of(traced, all)) }
+    Statistics.tracedProblems(findings)?.let { (traced, all) ->
+        items +=
+            StatItem(R.drawable.ic_schedule, getString(R.string.s_traced), of(traced, all))
+    }
     Statistics.habitsToChange(findings)?.let { (change, all) ->
         items += StatItem(R.drawable.ic_schedule, getString(R.string.s_habits_change), of(change, all))
     }
@@ -65,10 +68,18 @@ fun Context.statisticsItems(
 
     // Decisions
     Statistics.bestKeptDecision(decisions)?.let { decision ->
-        val value = getString(R.string.two_parts_format, decision.text, getString(R.string.s_days_of_7_format, DecisionDays.doneCount(decision.daysDone)))
+        val value =
+            getString(
+                R.string.two_parts_format,
+                decision.text,
+                getString(R.string.s_days_of_7_format, DecisionDays.doneCount(decision.daysDone)),
+            )
         items += StatItem(R.drawable.ic_edit, getString(R.string.s_best_decision), value)
     }
-    Statistics.bestKeptWeekday(decisions)?.let { day -> items += StatItem(R.drawable.ic_edit, getString(R.string.s_kept_weekday), dayName(day)) }
+    Statistics.bestKeptWeekday(decisions)?.let { day ->
+        items +=
+            StatItem(R.drawable.ic_edit, getString(R.string.s_kept_weekday), dayName(day))
+    }
 
     // The wheel
     wheel?.let { scores ->

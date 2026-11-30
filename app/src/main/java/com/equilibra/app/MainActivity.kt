@@ -107,13 +107,17 @@ class MainActivity : AppCompatActivity() {
                             switchLanguage()
                             true
                         }
+
                         R.id.action_profile -> {
                             if (navController.currentDestination?.id != R.id.profileFragment) {
                                 navController.navigate(R.id.profileFragment)
                             }
                             true
                         }
-                        else -> false
+
+                        else -> {
+                            false
+                        }
                     }
             },
             this,
@@ -149,7 +153,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateTexts() {
         // Bottom bar tabs.
-        TAB_TITLES.forEach { (id, title) -> binding.bottomNav.menu.findItem(id)?.title = getString(title) }
+        TAB_TITLES.forEach { (id, title) ->
+            binding.bottomNav.menu
+                .findItem(id)
+                ?.title = getString(title)
+        }
 
         // The toolbar shows the destination's label, which was read once from nav_graph.xml.
         DESTINATION_TITLES.forEach { (id, title) -> navController.graph.findNode(id)?.label = getString(title) }

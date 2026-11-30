@@ -38,6 +38,7 @@ class MySystemViewModelTest {
 
     private val monday = LocalDate.of(2026, 11, 2)
     private val dayItemDao = FakeDayItemDao(DayItemEntity(id = 1, date = monday, time = "18:30", text = "Gym", everyWeek = true))
+
     // Created on first use, after MainDispatcherRule has set the test Main dispatcher.
     private val viewModel by lazy {
         MySystemViewModel(
@@ -96,7 +97,12 @@ class MySystemViewModelTest {
         runTest {
             val gym = dayItemDao.rows.value.first()
             viewModel.saveLine(gym, "19:00", "Gym", everyWeek = true)
-            assertEquals("19:00", dayItemDao.rows.value.first().time)
+            assertEquals(
+                "19:00",
+                dayItemDao.rows.value
+                    .first()
+                    .time,
+            )
 
             viewModel.deleteLine(dayItemDao.rows.value.first())
             assertTrue(dayItemDao.rows.value.isEmpty())

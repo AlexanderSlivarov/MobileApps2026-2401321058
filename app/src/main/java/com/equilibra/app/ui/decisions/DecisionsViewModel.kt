@@ -4,13 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.equilibra.app.data.local.entity.DecisionEntity
 import com.equilibra.app.data.repository.DecisionRepository
+import com.equilibra.app.domain.DecisionDays
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-import com.equilibra.app.domain.DecisionDays
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** The list of my decisions, newest first (the R of CRUD). */
 @HiltViewModel

@@ -1,0 +1,9 @@
+# Code style settings, read by ktlint and by Android Studio.
+root = true
+
+[*.{kt,kts}]
+# The official Kotlin coding style.
+ktlint_code_style = ktlint_official
+# _binding / binding in the fragments is the ViewBinding pattern from the Android docs: the view is
+# set to null in onDestroyView so it can't leak. This rule doesn't allow that name, so it is off.
+ktlint_standard_backing-property-naming = disabled

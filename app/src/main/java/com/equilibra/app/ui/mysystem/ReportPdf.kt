@@ -94,12 +94,16 @@ class ReportPdf(
                 canvas().drawLine(MARGIN, y, PAGE_WIDTH - MARGIN, y, Paint().apply { color = line })
                 y += GAP / 2
             }
+
             is ReportBlock.Subheading -> {
                 y += GAP / 2
                 y += drawText(block.text, paint(bold, BODY, block.color ?: ink), 0f)
             }
-            is ReportBlock.Line ->
+
+            is ReportBlock.Line -> {
                 y += drawText(block.text, lineDrawPaint(block), block.indent * INDENT)
+            }
+
             is ReportBlock.Row -> {
                 val labelHeight = layout(block.label, paint(regular, BODY, muted), LABEL_WIDTH).height
                 val valueHeight = layout(block.value, paint(bold, BODY, ink), TEXT_WIDTH - LABEL_WIDTH).height
@@ -113,14 +117,24 @@ class ReportPdf(
     /** How tall a block will be, so it can move to the next page in one piece. */
     private fun height(block: ReportBlock): Float =
         when (block) {
-            is ReportBlock.Heading -> GAP * 1.5f + layout(block.text.uppercase(), paint(bold, HEADING, primary), TEXT_WIDTH).height
-            is ReportBlock.Subheading -> GAP / 2 + layout(block.text, paint(bold, BODY, ink), TEXT_WIDTH).height
-            is ReportBlock.Line -> layout(block.text, lineDrawPaint(block), TEXT_WIDTH - block.indent * INDENT).height.toFloat()
-            is ReportBlock.Row ->
+            is ReportBlock.Heading -> {
+                GAP * 1.5f + layout(block.text.uppercase(), paint(bold, HEADING, primary), TEXT_WIDTH).height
+            }
+
+            is ReportBlock.Subheading -> {
+                GAP / 2 + layout(block.text, paint(bold, BODY, ink), TEXT_WIDTH).height
+            }
+
+            is ReportBlock.Line -> {
+                layout(block.text, lineDrawPaint(block), TEXT_WIDTH - block.indent * INDENT).height.toFloat()
+            }
+
+            is ReportBlock.Row -> {
                 maxOf(
                     layout(block.label, paint(regular, BODY, muted), LABEL_WIDTH).height,
                     layout(block.value, paint(bold, BODY, ink), TEXT_WIDTH - LABEL_WIDTH).height,
                 ) + ROW_GAP
+            }
         }
 
     private fun lineDrawPaint(block: ReportBlock.Line): TextPaint =

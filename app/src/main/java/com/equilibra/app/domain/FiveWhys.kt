@@ -12,6 +12,5 @@ object FiveWhys {
     fun rootCause(whys: List<String>): String? = whys.lastOrNull { it.isNotBlank() }?.trim()
 
     /** How many problems already have at least one "Why?" answer. */
-    fun countAnalyzed(findings: List<FindingEntity>): Int =
-        findings.count { it.type == FindingType.PROBLEM && rootCause(it.whys) != null }
+    fun countAnalyzed(findings: List<FindingEntity>): Int = findings.count { it.type == FindingType.PROBLEM && rootCause(it.whys) != null }
 }

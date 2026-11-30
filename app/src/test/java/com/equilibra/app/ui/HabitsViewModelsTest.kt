@@ -40,10 +40,18 @@ class HabitsViewModelsTest {
             val viewModel = HabitsViewModel(repository)
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
-            assertEquals(listOf(3L, 2L, 1L), viewModel.uiState.value.findings.map { it.id })
+            assertEquals(
+                listOf(3L, 2L, 1L),
+                viewModel.uiState.value.findings
+                    .map { it.id },
+            )
 
             viewModel.filter.value = FindingType.HABIT
-            assertEquals(listOf("Phone in bed"), viewModel.uiState.value.findings.map { it.text })
+            assertEquals(
+                listOf("Phone in bed"),
+                viewModel.uiState.value.findings
+                    .map { it.text },
+            )
             assertTrue(viewModel.uiState.value.hasAny)
         }
 
@@ -55,7 +63,10 @@ class HabitsViewModelsTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
             viewModel.filter.value = FindingType.NEED
-            assertTrue(viewModel.uiState.value.findings.isEmpty())
+            assertTrue(
+                viewModel.uiState.value.findings
+                    .isEmpty(),
+            )
             assertTrue(viewModel.uiState.value.hasAny)
         }
 

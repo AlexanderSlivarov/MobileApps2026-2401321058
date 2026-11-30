@@ -59,7 +59,12 @@ class SelfAssessmentViewModelsTest {
             viewModel.save()
 
             assertEquals(WheelSector.entries.size, wheelDao.rows.value.size)
-            assertEquals(2, wheelDao.rows.value.first { it.sector == WheelSector.STRESS }.score)
+            assertEquals(
+                2,
+                wheelDao.rows.value
+                    .first { it.sector == WheelSector.STRESS }
+                    .score,
+            )
         }
 
     @Test

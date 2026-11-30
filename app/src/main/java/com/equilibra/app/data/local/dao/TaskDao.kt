@@ -18,7 +18,6 @@ interface TaskDao {
     @Query("SELECT * FROM tasks ORDER BY position, id")
     fun observeAll(): Flow<List<TaskEntity>>
 
-
     /** Null when there are no tasks yet. */
     @Query("SELECT MAX(position) FROM tasks")
     suspend fun maxPosition(): Int?

@@ -25,6 +25,7 @@ class PrioritiesViewModelTest {
             TaskEntity(id = 3, title = "Plan B", position = 2, isImportant = true),
             TaskEntity(id = 4, title = "Later", position = 3, isNotStarted = true),
         )
+
     // Created on first use, after MainDispatcherRule has set the test Main dispatcher.
     private val viewModel by lazy { PrioritiesViewModel(TaskRepository(dao)) }
 
@@ -84,7 +85,11 @@ class PrioritiesViewModelTest {
             viewModel.move(dao.rows.value.first { it.id == 1L }, up = false)
 
             // Plan A and Plan B swapped; Do now (another group) didn't move.
-            assertEquals(listOf("Do now", "Plan B", "Plan A"), viewModel.uiState.value.tasks.map { it.title })
+            assertEquals(
+                listOf("Do now", "Plan B", "Plan A"),
+                viewModel.uiState.value.tasks
+                    .map { it.title },
+            )
         }
 
     @Test
@@ -94,7 +99,17 @@ class PrioritiesViewModelTest {
             val planA = dao.rows.value.first { it.id == 1L }
             viewModel.saveOrder(listOf(planB, planA))
 
-            assertEquals(0, dao.rows.value.first { it.id == 3L }.position)
-            assertEquals(1, dao.rows.value.first { it.id == 1L }.position)
+            assertEquals(
+                0,
+                dao.rows.value
+                    .first { it.id == 3L }
+                    .position,
+            )
+            assertEquals(
+                1,
+                dao.rows.value
+                    .first { it.id == 1L }
+                    .position,
+            )
         }
 }

@@ -127,10 +127,20 @@ object BalanceReport {
                             blocks += ReportBlock.Line(context.getString(R.string.root_cause_title) + ": " + it, indent = 1, italic = true)
                         }
                     }
-                    FindingType.HABIT ->
-                        finding.habitPlan?.let { blocks += ReportBlock.Line(context.getString(it.labelRes), indent = 1, color = color(it.colorRes)) }
-                    FindingType.NEED ->
-                        finding.needArea?.let { blocks += ReportBlock.Line(context.getString(it.labelRes), indent = 1, color = color(R.color.type_need)) }
+
+                    FindingType.HABIT -> {
+                        finding.habitPlan?.let {
+                            blocks +=
+                                ReportBlock.Line(context.getString(it.labelRes), indent = 1, color = color(it.colorRes))
+                        }
+                    }
+
+                    FindingType.NEED -> {
+                        finding.needArea?.let {
+                            blocks +=
+                                ReportBlock.Line(context.getString(it.labelRes), indent = 1, color = color(R.color.type_need))
+                        }
+                    }
                 }
             }
         }
@@ -179,7 +189,8 @@ object BalanceReport {
                     color = color(decision.result.colorRes),
                 )
             val dots = (0 until DecisionDays.DAYS).joinToString(" ") { if (DecisionDays.isDone(decision.daysDone, it)) KEPT else NOT_KEPT }
-            blocks += ReportBlock.Line(dots + "   " + context.getString(R.string.decision_kept_format, DecisionDays.doneCount(decision.daysDone)))
+            blocks +=
+                ReportBlock.Line(dots + "   " + context.getString(R.string.decision_kept_format, DecisionDays.doneCount(decision.daysDone)))
             if (decision.note.isNotBlank()) {
                 blocks += ReportBlock.Line(context.getString(R.string.change_title) + ": " + decision.note, italic = true)
             }
@@ -200,5 +211,4 @@ object BalanceReport {
         config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_NO
         return context.createConfigurationContext(config)
     }
-
 }

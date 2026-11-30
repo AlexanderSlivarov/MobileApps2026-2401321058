@@ -61,11 +61,18 @@ fun ViewWeekBinding.showWeek(
         // Today: filled with the accent color. The chosen day: a soft tint. Others: no circle.
         val (circle, onCircle) =
             when {
-                date == today -> primary to color(com.google.android.material.R.attr.colorOnPrimary)
-                date == chosenDate ->
+                date == today -> {
+                    primary to color(com.google.android.material.R.attr.colorOnPrimary)
+                }
+
+                date == chosenDate -> {
                     color(com.google.android.material.R.attr.colorPrimaryContainer) to
                         color(com.google.android.material.R.attr.colorOnPrimaryContainer)
-                else -> Color.TRANSPARENT to color(com.google.android.material.R.attr.colorOnSurface)
+                }
+
+                else -> {
+                    Color.TRANSPARENT to color(com.google.android.material.R.attr.colorOnSurface)
+                }
             }
         day.textDate.backgroundTintList = ColorStateList.valueOf(circle)
         day.textDate.setTextColor(onCircle)

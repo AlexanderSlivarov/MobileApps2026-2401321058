@@ -1,8 +1,12 @@
 package com.equilibra.app.ui.decisions
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -10,15 +14,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.equilibra.app.R
 import com.equilibra.app.data.local.entity.DecisionEntity
 import com.equilibra.app.data.local.entity.DecisionResult
-import com.equilibra.app.databinding.ItemDecisionBinding
-import com.equilibra.app.ui.common.toDisplayString
-import android.content.res.ColorStateList
-import androidx.annotation.ColorRes
-import androidx.core.content.ContextCompat
-import com.google.android.material.color.MaterialColors
-import android.widget.TextView
 import com.equilibra.app.databinding.ItemDayBinding
+import com.equilibra.app.databinding.ItemDecisionBinding
 import com.equilibra.app.domain.DecisionDays
+import com.equilibra.app.ui.common.toDisplayString
+import com.google.android.material.color.MaterialColors
 import java.time.LocalDate
 import java.time.format.TextStyle
 

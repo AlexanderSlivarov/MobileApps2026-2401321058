@@ -22,8 +22,8 @@ import com.equilibra.app.databinding.ItemWheelLegendBinding
 import com.equilibra.app.databinding.ViewAnswerTileBinding
 import com.equilibra.app.databinding.ViewSelfPartBinding
 import com.equilibra.app.domain.SelfAssessment
-import com.equilibra.app.ui.common.colorRes
 import com.equilibra.app.ui.common.SELF_QUESTIONS
+import com.equilibra.app.ui.common.colorRes
 import com.equilibra.app.ui.common.labelRes
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch

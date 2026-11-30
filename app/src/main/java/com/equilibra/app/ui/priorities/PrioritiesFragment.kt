@@ -1,11 +1,14 @@
 package com.equilibra.app.ui.priorities
 
+import android.app.DatePickerDialog
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -19,15 +22,12 @@ import com.equilibra.app.data.local.entity.TaskEntity
 import com.equilibra.app.databinding.DialogPriorityBinding
 import com.equilibra.app.databinding.FragmentPrioritiesBinding
 import com.equilibra.app.domain.Eisenhower
+import com.equilibra.app.domain.EisenhowerGroup
+import com.equilibra.app.ui.common.toDisplayString
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import android.content.res.ColorStateList
-import androidx.core.content.ContextCompat
-import com.equilibra.app.domain.EisenhowerGroup
-import com.equilibra.app.ui.common.toDisplayString
 import java.time.LocalDate
-import android.app.DatePickerDialog
 
 /** Section 3: "How do I order my priorities?" */
 @AndroidEntryPoint
@@ -166,6 +166,7 @@ class PrioritiesFragment : Fragment() {
         form.checkNotStarted.isChecked = task?.isNotStarted ?: false
         // The chosen date lives in this variable while the dialog is open.
         var date = task?.date
+
         fun showDate() {
             form.chipDate.text = date?.toDisplayString() ?: getString(R.string.priority_no_date)
             form.chipDate.isCloseIconVisible = date != null
