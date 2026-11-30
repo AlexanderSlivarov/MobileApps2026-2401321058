@@ -1,11 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Navigation Component graph: every screen of the app and how they connect.
      The five bottom-bar sections use the same ids as res/menu/bottom_nav_menu.xml.
-     The app opens on the first tab (Me); the tabs follow the order of the sections. -->
+     The start screen is chosen in MainActivity: Me when someone is signed in, otherwise
+     the sign-in screen. The tabs follow the order of the sections. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
     app:startDestination="@id/selfAssessmentFragment">
+
+    <!-- Sign out from any screen: back to sign-in, with everything before it removed. -->
+    <action
+        android:id="@+id/action_global_login"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <!-- Profile: the signed-in account, language, theme, sign out. Opened from the toolbar. -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.equilibra.app.ui.profile.ProfileFragment"
+        android:label="@string/profile_title" />
+
+    <!-- Sign in / create an account (Firebase Authentication). -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.equilibra.app.ui.auth.LoginFragment"
+        android:label="@string/login_title">
+        <!-- Into the app; the sign-in screen is removed, so Back doesn't return to it. -->
+        <action
+            android:id="@+id/action_login_to_selfAssessment"
+            app:destination="@id/selfAssessmentFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/selfAssessmentFragment"

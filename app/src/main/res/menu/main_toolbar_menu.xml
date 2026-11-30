@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Toolbar button that switches the app between English and Bulgarian. -->
+<!-- Toolbar buttons: Profile (in the app), and БГ / EN (on the sign-in screen only;
+     in the app the language is chosen on Profile). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_switch_language"
         android:contentDescription="@string/language_switch_description"
         android:title="@string/language_switch"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_profile"
+        android:icon="@drawable/ic_account_circle"
+        android:title="@string/profile_title"
         app:showAsAction="always" />
 </menu>

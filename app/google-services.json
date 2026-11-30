@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "432770583240",
+    "project_id": "equilibra-6c49c",
+    "storage_bucket": "equilibra-6c49c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:432770583240:android:486dbc0612f2f9753df3fd",
+        "android_client_info": {
+          "package_name": "com.equilibra.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhlyH8jqi1c96mcTHBBU9llDz-j81ZTWc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

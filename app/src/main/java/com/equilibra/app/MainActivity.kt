@@ -20,12 +20,15 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
+import com.equilibra.app.data.repository.AuthRepository
 import com.equilibra.app.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * The only activity (single-activity architecture). It hosts the toolbar, the bottom
  * navigation and a NavHostFragment; each section of the app is a fragment inside it.
+ * It opens on the sign-in screen when nobody is signed in.
  */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -33,6 +36,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navHostFragment: NavHostFragment
     private lateinit var navController: NavController
     private lateinit var appBarConfiguration: AppBarConfiguration
+
+    /** Hilt puts the one AuthRepository of the app here before onCreate runs. */
+    @Inject lateinit var authRepository: AuthRepository
+
+    /** The bottom bar is hidden while the keyboard is open and on the sign-in screen. */
+    private var keyboardOpen = false
+    private var onLoginScreen = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,8 +56,8 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            val keyboardOpen = insets.isVisible(WindowInsetsCompat.Type.ime())
-            binding.bottomNav.isVisible = !keyboardOpen
+            keyboardOpen = insets.isVisible(WindowInsetsCompat.Type.ime())
+            updateBottomBar()
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, if (keyboardOpen) keyboard.bottom else 0)
             insets
         }
@@ -57,12 +67,26 @@ class MainActivity : AppCompatActivity() {
         navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
 
-        // The five bottom-bar sections are top-level: no back arrow on them.
-        appBarConfiguration = AppBarConfiguration(TAB_TITLES.keys)
+        // The start screen depends on the account: Me when signed in, otherwise sign-in.
+        // Firebase remembers the signed-in user, so after a restart the app opens on Me.
+        // After a rotation, setGraph also brings back the screens that were open.
+        val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+        graph.setStartDestination(if (authRepository.isSignedIn) R.id.selfAssessmentFragment else R.id.loginFragment)
+        navController.setGraph(graph, null)
+
+        // The five bottom-bar sections and the sign-in screen are top-level: no back arrow on them.
+        appBarConfiguration = AppBarConfiguration(TAB_TITLES.keys + R.id.loginFragment)
         setupActionBarWithNavController(navController, appBarConfiguration)
         binding.bottomNav.setupWithNavController(navController)
 
-        // Toolbar button that switches the language. Passing `this` ties it to the activity lifecycle.
+        // On the sign-in screen: no bottom bar, no Profile button, but the БГ / EN button.
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            onLoginScreen = destination.id == R.id.loginFragment
+            updateBottomBar()
+            invalidateMenu()
+        }
+
+        // Toolbar buttons: Profile, and БГ / EN on the sign-in screen. Passing `this` ties them to the activity lifecycle.
         addMenuProvider(
             object : MenuProvider {
                 override fun onCreateMenu(
@@ -72,18 +96,36 @@ class MainActivity : AppCompatActivity() {
                     menuInflater.inflate(R.menu.main_toolbar_menu, menu)
                 }
 
-                override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-                    if (menuItem.itemId != R.id.action_switch_language) return false
-                    switchLanguage()
-                    return true
+                override fun onPrepareMenu(menu: Menu) {
+                    menu.findItem(R.id.action_profile)?.isVisible = !onLoginScreen
+                    menu.findItem(R.id.action_switch_language)?.isVisible = onLoginScreen
                 }
+
+                override fun onMenuItemSelected(menuItem: MenuItem): Boolean =
+                    when (menuItem.itemId) {
+                        R.id.action_switch_language -> {
+                            switchLanguage()
+                            true
+                        }
+                        R.id.action_profile -> {
+                            if (navController.currentDestination?.id != R.id.profileFragment) {
+                                navController.navigate(R.id.profileFragment)
+                            }
+                            true
+                        }
+                        else -> false
+                    }
             },
             this,
         )
     }
 
+    private fun updateBottomBar() {
+        binding.bottomNav.isVisible = !keyboardOpen && !onLoginScreen
+    }
+
     /**
-     * Switches only this app between English and Bulgarian, whatever the phone's language is.
+     * On the sign-in screen: switches only this app between English and Bulgarian, whatever the phone's language is.
      * AndroidX saves the choice. Because the manifest says this activity handles "locale"
      * changes, Android doesn't rebuild the screen; it calls onConfigurationChanged instead.
      */
@@ -150,6 +192,8 @@ class MainActivity : AppCompatActivity() {
                     R.id.selfEditFragment to R.string.section_self_assessment,
                     R.id.findingEditFragment to R.string.finding_edit_title,
                     R.id.decisionEditFragment to R.string.decision_edit_title,
+                    R.id.loginFragment to R.string.login_title,
+                    R.id.profileFragment to R.string.profile_title,
                 )
     }
 }

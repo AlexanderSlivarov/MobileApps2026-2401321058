@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    // Reads app/google-services.json (the Firebase project settings).
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -45,6 +47,8 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        // BuildConfig.VERSION_NAME, shown on Profile.
+        buildConfig = true
     }
     androidResources {
         // Lists the app's languages (from values and values-bg) for Android 13+,
@@ -86,6 +90,12 @@ dependencies {
     // Hilt (dependency injection)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+
+    // Firebase Authentication (email + password). The BoM picks matching Firebase versions.
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    // await() for Firebase tasks, so they can be called from coroutines.
+    implementation(libs.kotlinx.coroutines.play.services)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
